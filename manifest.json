@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Modern Overhaul",
+  "description": "A frontend-only modern YouTube redesign with cleaner layouts, local feed controls, and practical quality-of-life enhancements.",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+  "action": {
+    "default_title": "YouTube Modern Overhaul",
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "css": ["src/content.css"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
